@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+
+<html lang="en-us">
+ <head>
+  <meta charset=UTF-8>
+  <meta content="width=device-width" name="viewport">
+  <title>CSS-AAM</title>
+  <meta name=description content="Slides for TPAC 2026">
+  <link rel="stylesheet" href="../Templates/slides.css">
+  <!-- To use the b6+ framework, include this: -->
+  <script src="../Templates/b6plus.js"></script>
+  <!-- To use the Shower framework, remove b6plus above and add these two:
+  <script src="../Templates/shower.js"></script>
+  <script src="../Templates/iframe-fixup.js"></script> -->
+  <style>
+   /* For the tic-tac-toe example: */
+   .game td {border: thin solid; height: 1.2em}
+   .game {border: hidden; table-layout: fixed; border-collapse: collapse;
+     width: 5em; margin: 1em auto; text-align: center}
+  </style>
+ </head>
+ <body class="shower fade-in duration=30 hidemouse">
+
+  <!-- Remove this element if you don't want a progress bar: -->
+  <div class=progress></div>
+
+  <!-- Remove this element if you don't want the remaining time in
+       index mode and on the 2nd screen. If you keep it, you may want
+       to add the class "duration=n" on BODY, where n is the initial
+       number of minutes on the clock. Default is 30. -->
+  <div class=clock></div>
+
+  <!-- Alternative: Show also real time and elapsed time. -->
+  <div class=fullclock></div>
+
+  <!-- What a screen reader should say on leaving slide mode,
+       instead of the default ‘Stopped.’ -->
+  <div role=region aria-live=assertive>
+    Leaving slide mode.
+  </div>
+
+  <section class="slide cover" id="cover">
+   <h1>CSS-AAM</h1>
+   <address>Zoë Bijl & Jamie Teh<br></address>
+  </section>
+
+  <section class=comment>
+   <p>Thank you all for joining us for CSS-AAM!</p>
+  </section>
+
+
+  <section class="slide">
+    <h2>Agenda</h2>
+    <ol>
+      <li>State of the spec (5m)</li>
+      <li>Editing and process (15–20m)</li>
+      <li>Collaboration and next steps (5–10m)</li>
+    </ol>
+  </section>
+
+  <section class=comment>
+   <p>Here’s our agenda for today. Most of our time will be spent on the editing and process topic.</p>
+  </section>
+  
+  <section class="slide part">
+   <h1>State of the spec</h1>
+  </section>
+  
+  <section class=comment>
+   <p>But first the state of the spec, what have we done so far?.</p>
+  </section>
+
+  <section class="slide side right">
+   <h2>State of the spec</h2>
+   <ul class="quick">
+     <li>Skeleton is landed</li>
+     <li class="next"><code>display</code> as first property</li>
+     <li class="next"><code>visibility</code> as second property</li>
+     <li class="next">Something more recent after that</li>
+     <li class="next">WPT tests written</li>
+     <li class="next">Roadtest CSS-AAM as for building consensus</li>
+    </ul>
+    <img src="CSS-AAM/spec.jpg" class="side" alt="the CSS-AAM spec document">
+  </section>
+
+  <section class=comment>
+   <ul>
+     <li>The first goal is to get one fundamental property landed which isn't too controversial to kick things off. We chose the display property. That's mostly done, but there are some editorial and process niggles which need to be resolved before we can land it (see agenda item 2 below).</li>
+     <li>Once that's merged, we want to get another fundamental property merged, probably visibility.</li>
+     <li>Then, we want to work on something more recent that has been implemented in browsers but is less well known, and thus where documentation is quite timely and impactful. Maybe CSS anchor positioning? Or CSS highlights?</li>
+     <li>It'd then be good to road test CSS-AAM as a vehicle for building consensus on a CSS item which is not yet decided across browsers.</li>
+   </ul>
+  </section>
+
+  <section class="slide part">
+   <h1>Editing and process</h1>
+  </section>
+  
+  <section class="comment">
+    <p>Next up is editing and process.</p>
+  </section>
+  
+  <section class="comment">
+    <p></p>
+  </section>
+  
+  <section class="slide">
+    <h2>Editing</h2>
+    <ol>
+       <li>Explicitly state there’s no impact
+         <ul>
+           <li><code>display: contents</code></li>
+         </ul>
+       </li>
+       <li class="next">Deviating from other AAMs
+         <ol>
+           <li>Do we just say “not mapped”?</li>
+           <li>How much can we deviate?</li>
+           <li>Can we have longer form prose?</li>
+         </ol>
+       </li>
+     </ol>
+  </section>
+  
+  <section class=comment>
+    <p>Let’s start with editing.</p>
+   <ul>
+     <li>There are a lot of cases in CSS-AAM where we need to explicitly state that some property has no impact on the accessibility tree, but where authors might incorrectly intuit that there will be some impact.</li>
+    <li>display: contents is a great example. We need to explicitly state that the element should be included in the accessibility tree because it is the entire point of that property; exceptions apply. So "not mapped" seems understated/insufficient.</li>
+    <li>Current AAM spec language doesn't seem to really allow for that.
+       Do we just say "not mapped" and use comments to make this clear? Or is there some other terminology we can use?</li>
+    <li>CSS-AAM is quite different to the other AAMs in that it doesn't just map to roles and states. It can also create accessibility nodes from pseudo-elements, impact text attributes, etc.</li>
+    <li>How much latitude do we have to completely deviate from the other AAMs? Is it reasonable to just have longer form prose in some sections?</li>
+   </ul>
+  </section>
+  
+  <section class="slide">
+    <h2>Process</h2>
+    <ol>
+       <li>Who should review our PRs?
+         <ul>
+           <li>Browser vendors?</li>
+           <li>Editors?</li>
+         </ul>
+       </li>
+       <li class="next">What are the requirements for landing things?
+         <ul>
+           <li>ARIA WG Process Document requires two implementations</li>
+         </ul>
+       </li>
+       <li class="next">Web Platform Tests (WPT)
+         <ul>
+           <li>How many situations do we test?</li>
+           <li>How do we get PRs merged?</li>
+         </ul>
+       </li>
+     </ol>
+  </section>
+  
+  <section class="comment">
+      <p>For example, the ARIA process requires two implementations. Initially, most of these things should hopefully already be implemented in browsers. We're just writing down what is currently unwritten. So does that mean we can just merge it once reviewed?</p>
+      <p>For <code>display</code> we’re testing some 74 different situations/elements.</p>
+  </section>
+  
+  <section class="slide part">
+   <h1>Collaboration and next steps</h1>
+  </section>
+  
+  <section class="slide">
+   <h2>Collaboration and next steps</h2>
+   <ul>
+     <li>Land the display property!</li>
+     <li class="next">How do we get it done?</li>
+     <li class="next">Who/what will it take?</li>
+   </ul>
+  </section>
+  
+  <section class=comment>
+   <p>Notes.</p>
+  </section>
+
+  <section class="slide">
+   <div>
+    <h2>Thank you!</h2>
+    <p>Questions?</p>
+    <div class="columns">
+      <ul class=with-icons>
+      <li><svg aria-label="Email"
+        ><use xlink:href="../Templates/icons.svg#mail" ></use></svg>
+        zoe@moiety.studio</li>
+      <li><svg aria-label="Mastodon"
+        ><use xlink:href="../Templates/icons.svg#mastodon" ></use></svg>
+        @moiety@front-end.social</li>
+      <li><svg aria-label="GitHub"
+        ><use xlink:href="../Templates/icons.svg#github" ></use></svg>
+        @ZoeBijl</li>
+      </ul>
+      <ul class=with-icons>
+      <li><svg aria-label="Email"
+        ><use xlink:href="../Templates/icons.svg#mail" ></use></svg>
+        jteh@mozilla.com</li>
+      <li><svg aria-label="Mastodon"
+        ><use xlink:href="../Templates/icons.svg#mastodon" ></use></svg>
+        @jcsteh@aus.social</li>
+      <li><svg aria-label="GitHub"
+        ><use xlink:href="../Templates/icons.svg#github" ></use></svg>
+        @jcsteh</li>
+      </ul>
+   </div>
+  </section>
+
+  <!--=============================================================
+			     User manual
+  ==============================================================-->
+
+  <footer class="long comment">
+   <address>Template created 22 January 2026 by <a
+   href="mailto:bert@w3.org">Bert Bos</a>.
+   This file last modified
+   $Date: 2026/10/06 22:56:43 $ by $Author: bbos $.</address>
+  </footer>
+ </body>
+</html>
+<!-- Local Variables: -->
+<!-- sgml-basic-offset: 1 -->
+<!-- End: -->
